@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoneyLogger — Smart Expense Tracker</title>
+  <meta name="description" content="Track daily spends, view weekly and monthly summaries, manage budgets and export your financial data with MoneyLogger." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon">💸</div>
+          <span class="logo-text">MoneyLogger</span>
+        </div>
+        <button class="sidebar-close" id="sidebarClose" aria-label="Close sidebar">✕</button>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-page="dashboard" id="nav-dashboard">
+          <span class="nav-icon">📊</span><span class="nav-label">Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" data-page="transactions" id="nav-transactions">
+          <span class="nav-icon">📋</span><span class="nav-label">Transactions</span>
+        </a>
+        <a href="#" class="nav-item" data-page="weekly" id="nav-weekly">
+          <span class="nav-icon">📅</span><span class="nav-label">Weekly Report</span>
+        </a>
+        <a href="#" class="nav-item" data-page="monthly" id="nav-monthly">
+          <span class="nav-icon">📆</span><span class="nav-label">Monthly Report</span>
+        </a>
+        <a href="#" class="nav-item" data-page="settings" id="nav-settings">
+          <span class="nav-icon">⚙️</span><span class="nav-label">Settings</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="theme-toggle-container">
+          <span class="theme-label">Dark Mode</span>
+          <label class="toggle-switch" aria-label="Toggle dark/light mode">
+            <input type="checkbox" id="themeToggle" checked />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <button class="hamburger" id="hamburger" aria-label="Open sidebar">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="topbar-title" id="pageTitle">Dashboard</div>
+        <div class="topbar-actions">
+          <button class="btn btn-primary quick-add-btn" id="topQuickAdd">
+            <span>+ Add Expense</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content" id="mainContent">
+        <!-- Pages rendered by JS -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Floating Quick-Add Button (mobile) -->
+  <button class="fab" id="fab" aria-label="Quick add expense">+</button>
+
+  <!-- Expense Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="expenseModal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Add Expense</h2>
+        <button class="modal-close" id="modalClose" aria-label="Close modal">✕</button>
+      </div>
+      <form id="expenseForm" class="modal-body">
+        <input type="hidden" id="editId" />
+        <div class="form-row">
+          <div class="form-group">
+            <label for="expDate">Date</label>
+            <input type="date" id="expDate" required />
+          </div>
+          <div class="form-group">
+            <label for="expAmount">Amount (₹)</label>
+            <input type="number" id="expAmount" placeholder="0.00" step="0.01" min="0.01" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="expCategory">Category</label>
+            <select id="expCategory" required>
+              <option value="">Select category</option>
+              <option value="Food & Dining">🍔 Food & Dining</option>
+              <option value="Transportation">🚗 Transportation</option>
+              <option value="Shopping">🛍️ Shopping</option>
+              <option value="Entertainment">🎬 Entertainment</option>
+              <option value="Health">💊 Health</option>
+              <option value="Utilities">💡 Utilities</option>
+              <option value="Education">📚 Education</option>
+              <option value="Travel">✈️ Travel</option>
+              <option value="Housing">🏠 Housing</option>
+              <option value="Other">📌 Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="expPayment">Payment Mode</label>
+            <select id="expPayment" required>
+              <option value="">Select mode</option>
+              <option value="Cash">💵 Cash</option>
+              <option value="UPI">📱 UPI</option>
+              <option value="Credit Card">💳 Credit Card</option>
+              <option value="Debit Card">🏦 Debit Card</option>
+              <option value="Net Banking">🌐 Net Banking</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="expNotes">Notes (optional)</label>
+          <input type="text" id="expNotes" placeholder="Add a note..." maxlength="120" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" id="cancelModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveExpense">Save Expense</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirm Modal -->
+  <div class="modal-overlay" id="deleteOverlay">
+    <div class="modal modal-sm" id="deleteModal">
+      <div class="modal-header">
+        <h2>Delete Transaction</h2>
+        <button class="modal-close" id="deleteClose" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="color:var(--text-secondary);margin-bottom:1.5rem;">Are you sure you want to delete this transaction? This action cannot be undone.</p>
+        <div class="modal-footer">
+          <button class="btn btn-ghost" id="deleteCancelBtn">Cancel</button>
+          <button class="btn btn-danger" id="deleteConfirmBtn">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
